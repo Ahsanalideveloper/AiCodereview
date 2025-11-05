@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai Code review</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="shortcut icon" href="images/logo-orange.svg" type="image/x-icon">
+   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F4F4F5] font-[Plus Jakarta Sans,sans-serif]">
+
+  <header class="fixed inset-x-0 top-0 z-50 bg-[#F4F4F5] shadow-sm">
+    <nav class="relative flex items-center justify-between p-4 lg:px-8 h-[5rem]">
+ 
+      <div class="flex items-center flex-1">
+        <img src="images/logo-orange.svg" alt="Logo" class="h-8 w-auto" />
+      </div>
+
+    
+      <div
+        class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 bg-white border border-gray-200 h-[3.5rem] w-[38rem] items-center justify-center rounded-full shadow-sm"
+      >
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Features</a>
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Enterprise</a>
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Customers</a>
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Pricing</a>
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Blog</a>
+        <a href="#" class="text-[16px] font-semibold text-gray-900 hover:text-[#BF91DB] transition mx-3">Resources</a>
+      </div>
+
+ 
+      <div class="hidden lg:flex items-center space-x-6 flex-1 justify-end">
+        <a href="#" class="text-lg font-semibold text-gray-800 hover:text-[#FF570A] transition">Log in</a>
+        <button
+          class="bg-[#FF570A] text-white font-semibold px-5 py-2 rounded-full hover:bg-[#e64e00] transition flex items-center gap-2"
+        >
+          Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+        </button>
+      </div>
+
+   
+      <div class="lg:hidden">
+        <button id="menu-btn" class="inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+ 
+    <div id="mobile-menu" class="lg:hidden hidden fixed inset-0 z-40 bg-white p-6 overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <img src="images/logo-orange.svg" alt="Logo" class="h-8 w-auto" />
+        <button id="close-menu" class="p-2 text-gray-700 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-8 space-y-4 text-center">
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Features</a>
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Enterprise</a>
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Customers</a>
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Pricing</a>
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Blog</a>
+        <a href="#" class="block text-lg font-semibold text-gray-900 hover:text-[#BF91DB]">Resources</a>
+        <div class="pt-6 border-t border-gray-200">
+          <a href="#" class="block text-lg font-semibold text-gray-800 mb-4">Log in</a>
+          <button class="w-full bg-[#FF570A] text-white font-semibold py-2 rounded-full hover:bg-[#e64e00] transition">
+            Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-28 mt-24 bg-gray-100 text-center">
+    <div class="max-w-5xl mx-auto px-4">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-[#171717] leading-tight">
+        Cut Code Review Time <br class="hidden sm:block" /> & Bugs in Half. Instantly.
+      </h1>
+
+      <p class="text-lg sm:text-xl md:text-2xl text-gray-700 mt-6">
+        Reviews for AI-powered teams who move fast <br class="hidden sm:block" />
+        (but don’t break things)
+      </p>
+
+      <button
+        class="w-[14rem] h-[3.5rem] mt-10 bg-[#FF570A] text-white font-semibold rounded-full hover:bg-gradient-to-r from-orange-500 to-pink-500 focus:outline-none transition flex items-center justify-center mx-auto"
+      >
+        Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+      </button>
+
+      <p class="text-center text-base sm:text-lg font-medium text-[#171717] mt-6">
+        Want reviews in IDE? <a href="#" class="text-[#FF570A] hover:underline">Learn More</a>
+      </p>
+
+    
+      <div class="flex flex-wrap items-center justify-center text-gray-700 tracking-wide mt-10 text-sm sm:text-base md:text-lg space-x-3">
+        <span class="font-bold text-[#171717]">14-day free trial</span>
+        <span class="text-gray-400">|</span>
+        <span>No credit card needed</span>
+        <span class="text-gray-400">|</span>
+        <span>2-click signup with GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="video">
+ <div class="container mx-auto">
+  <section class="relative flex justify-center bg-[#F4F4F5] py-8 overflow-hidden min-h-[30rem] sm:min-h-[35rem] md:min-h-[45rem] lg:min-h-[50rem]">
+
+  
+    <div class="absolute left-0  w-[8rem] h-[12rem] sm:w-[10rem] sm:h-[15rem] md:w-[12rem] md:h-[20rem] opacity-80">
+      <img src="images/halfmoon-opposite2.webp" alt="halfmoon" class="w-full h-full object-contain">
+    </div>
+
+    <div class=" absolute right-0 bottom-0 w-[12rem] h-[12rem] sm:w-[16rem] sm:h-[16rem] md:w-[20rem] md:h-[20rem] lg:w-[25rem]  lg:h-[25rem] opacity-90 ">
+      <img src="images/circle-square1.webp" alt="circle" class="w-full h-full object-contain">
+    </div>
+
+<div class="relative z-10 bg-[#0d0f11] rounded-3xl shadow-2xl overflow-hidden w-full max-w-6xl mx-auto">
+  <video 
+    autoplay 
+    loop 
+    muted 
+    playsinline 
+    class="w-full h-[18rem] sm:h-[25rem] md:h-[30rem] lg:h-[35rem] xl:h-[40rem] object-cover rounded-3xl">
+    <source src="images/homePageVideo.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+  </section>
+</div>
+</section>
+
+
+<section class="Github mt-[6rem]">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+
+      <div class="githubText w-full lg:w-[45rem] h-auto lg:h-[12rem] rounded-3xl bg-[#F1DCEE] pt-11 p-6 text-center lg:text-left">
+        <h1 class="text-[1.6rem] sm:text-[1.8rem] md:text-[2rem] font-bold text-[#171717] leading-snug">
+          The most installed AI App on GitHub & <br class="hidden md:block"> GitLab
+        </h1>
+      </div>
+
+      <div class="lg:review w-full sm:w-[20rem] lg:w-[23rem] ring-inset ring-2 ring-[#FF570A] rounded-3xl bg-white text-center lg:text-left p-6">
+        <h1 class="text-[2.5rem] sm:text-[3rem] md:text-[4rem] font-bold text-[#171717]">2M</h1>
+        <p class="text-[1rem] sm:text-[1.2rem] text-[#171717] mt-2">
+          <span class="font-semibold">Repositories</span> in review
+        </p>
+      </div>
+
+      <div class="review w-full sm:w-[20rem] lg:w-[23rem] ring-inset ring-2 ring-[#BF62B4] rounded-3xl bg-white text-center lg:text-left p-6">
+        <h1 class="text-[2.5rem] sm:text-[3rem] md:text-[4rem] font-bold text-[#171717]">13M</h1>
+        <p class="text-[1rem] sm:text-[1.2rem] text-[#171717] mt-2">
+          <span class="font-semibold">Pull Request</span> in reviewed
+        </p>
+      </div>
+    </div>
+    <p class="text-center mt-[5rem] text-[1.8rem] font-bold text-[#171717] ">Trusted by <span class="text-[#25BAB1]">9,000+ customers</span></p>
+  </div>
+</section>
+
+
+<section class="CompanyLogos py-10">
+  <div class="container mx-auto mt-[5rem]">
+    <div class="flex flex-wrap justify-center items-center gap-8">
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/mercury.svg" alt="mercury" class="h-14 object-contain">
+      </div>
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/writer.svg" alt="writer" class="h-14 object-contain">
+      </div>
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/chegg.svg" alt="chegg" class="h-14 object-contain">
+      </div>
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/group.svg" alt="group" class="h-14 object-contain">
+      </div>
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/sisences.svg" alt="sisences" class="h-14 object-contain">
+      </div>
+      <div class="logo w-[12rem] h-[6rem] flex items-center justify-center">
+        <img src="Images/sshby.svg" alt="sshby" class="h-14 object-contain">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ai-code bg-[#F4F4F5] py-20">
+  <div class="container mx-auto px-4">
+    <h1 class="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-[#171717] mb-12">
+      AI Code Reviews
+    </h1>
+    <div class="flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-evenly gap-10">
+      <div class="flex flex-col md:flex-row  justify-between bg-white border border-[#171717] rounded-3xl p-6 w-full lg:w-[69rem] max-w-[69rem]">
+        <div class="w-full md:w-[20rem] md:mt-10 text-center md:text-left">
+          <h2 class="text-[#171717] text-2xl md:text-[2rem] font-bold">
+            Your reviews. Your way.
+          </h2>
+          <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+            Code reviews that auto-learn from user feedback and have full context across your workflow through MCP and native integrations.
+          </p>
+        </div>
+
+        <div class="h-[18rem] md:h-[25rem] lg:h-[30rem] w-full md:w-[25rem] lg:w-[35rem] rounded-[2rem] overflow-hidden mt-8 md:mt-0">
+          <img src="images/code.webp" alt="code" class="h-full w-full object-cover">
+        </div>
+      </div>
+      <div class="border border-[#171717] rounded-3xl bg-white p-6 w-full sm:w-[22rem] lg:w-[21rem] h-auto lg:h-[33rem]">
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[10rem] md:w-[12rem] mt-[2rem]">
+            <img src="images/features_fast_f06991c2c8.webp" alt="features" class="w-full h-auto">
+          </div>
+          <div class="mt-6">
+            <h3 class="text-xl md:text-2xl font-bold text-[#171717]">Catch fast. Fix fast.</h3>
+            <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+              Full codebase-aware reviews and one-click fixes that follow your coding guidelines and integrate seamlessly with coding agents.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="container mx-auto px-4 mt-[5rem]">
+    <div class="flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-evenly gap-10">
+
+            <div class="border border-[#171717] rounded-3xl bg-white p-6 w-full sm:w-[22rem] lg:w-[21rem] h-auto lg:h-[33rem]">
+        <div class="flex flex-col items-center text-center">
+          <div class="mt-6">
+            <h3 class="text-xl md:text-2xl font-bold text-[#171717]">Simple PR summaries.</h3>
+            <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+See the list of changed files and a one-line description.            </p>
+          </div>
+            <div class="w-[10rem]  md:w-[12rem] mt-[4rem]">
+            <img src="images/pr.webp" alt="features" class="w-full h-auto">
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex flex-col md:flex-row  justify-between bg-white border border-[#171717] rounded-3xl p-6 w-full lg:w-[69rem] max-w-[69rem]">
+          <div class="h-[18rem] md:h-[25rem] lg:h-[30rem] w-full md:w-[29rem] lg:w-[43rem] rounded-[2rem] overflow-hidden mt-8 md:mt-0">
+          <img src="images/guide.webp" alt="code" class="h-full w-full object-cover">
+        </div>
+        <div class="w-full md:w-[20rem] md:mt-10 text-center md:text-left">
+          <h2 class="text-[#171717] text-2xl md:text-[2rem] font-bold">
+           Review guide for human reviewers.
+          </h2>
+          <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+Visualize code flow, validate linked issues, find related PRs, add labels, and choose relevant reviewers.          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="container mx-auto px-4 mt-[5rem]">
+    <div class="flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-evenly gap-10">
+      <div class="flex flex-col md:flex-row  justify-between bg-white border border-[#171717] rounded-3xl p-6 w-full lg:w-[69rem] max-w-[69rem]">
+        <div class="w-full md:w-[20rem] md:mt-10 text-center md:text-left">
+          <h2 class="text-[#171717] text-2xl md:text-[2rem] font-bold">
+           Ship faster with agentic Chat!
+          </h2>
+          <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+Get advice or kick off multi-step tasks with a simple chat. From generating code and unit tests to creating issues and resolving feedback, our agentic workflows help you ship faster. The more you interact, the more it learns.          </p>
+        </div>
+
+        <div class="h-[18rem] md:h-[25rem] lg:h-[30rem] w-full md:w-[25rem] lg:w-[44rem] rounded-[2rem] overflow-hidden mt-8 md:mt-0">
+          <img src="images/chat_xl_1e3e3bcf8c.webp" alt="code" class="h-full w-full object-cover">
+        </div>
+      </div>
+      <div class="border border-[#171717] rounded-3xl bg-white p-6 w-full sm:w-[22rem] lg:w-[21rem] h-auto lg:h-[33rem]">
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[10rem] md:w-[12rem] mt-[1rem]">
+            <img src="images/less.webp" alt="features" class="w-full h-auto">
+          </div>
+          <div class="mt-3">
+            <h3 class="text-xl md:text-2xl font-bold text-[#171717]">More signal. Less noise.</h3>
+            <p class="text-[1rem] md:text-[1.1rem] mt-3 text-gray-700">
+Automatically runs popular static analyzers, linters, and security tools combined with Gen-AI's advanced reasoning models. Code graph analysis enhances context for deeper code understanding, delivering best-in-class signal-to-noise ratio.            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<div class="container mx-auto border mt-[5rem] rounded-[1.3rem] bg-white border border-[#171717] px-4 py-6 min-h-[25rem] sm:min-h-[28rem] md:min-h-[32rem] lg:min-h-[33rem]">
+  <div class="flex flex-col lg:flex-row justify-evenly items-center mt-[2rem] space-y-8 lg:space-y-0 lg:space-x-8">
+    <div class="shipimg mt-[1rem] w-full lg:w-[40%] flex justify-center">
+      <img src="images/ship.webp" alt="ship" class="w-full max-w-[33rem] h-auto">
+    </div>
+
+    <div class="shiptext mt-[1rem] w-full lg:w-[50%] text-center lg:text-left px-2">
+      <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[3rem] font-bold">
+        Ship code. Get <br> automated reports
+      </h1>
+
+      <p class="mt-[1.5rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Autogenerated release notes, daily standup reports, and sprint reviews.
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Pull request summaries & sequence diagrams.
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Linear & Jira issue validation.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="container mx-auto border mt-[5rem] rounded-[1.3rem] bg-white border border-[#171717] px-4 py-6 min-h-[25rem] sm:min-h-[28rem] md:min-h-[32rem] lg:min-h-[33rem]">
+  <div class="flex flex-col lg:flex-row justify-evenly items-center mt-[2rem] space-y-8 lg:space-y-0 lg:space-x-8">
+
+    <div class="shiptext mt-[1rem] w-full lg:w-[50%] text-center lg:text-left px-2">
+      <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[3rem] font-bold">
+     Vibe check your code.
+      </h1>
+      <p class="text-[1.2rem] mt-[2rem]">Free AI code reviews directly in your code editor. Fix bugs and defects introduced by vibe coding, without breaking your flow state.</p>
+
+      <p class="mt-[1.5rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+       VS Code & all forks such as Cursor, Windsurf
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Review each staged or unstaged commit in IDE
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Free AI code reviews (rate limits apply)
+      </p>
+         <button
+        class="w-[14rem] h-[3.5rem] mt-10 bg-[#FF570A] text-white font-semibold rounded-full hover:bg-gradient-to-r from-orange-500 to-pink-500 focus:outline-none transition flex items-center justify-center"
+      >
+        Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+      </button>
+    </div>
+     <div class="shipimg mt-[5rem] w-full lg:w-[40%] flex justify-center">
+      <img src="images/vscode.webp" alt="ship" class="w-full max-w-[30rem] h-auto">
+    </div>
+  </div>
+</div>
+
+<div class="container mx-auto border mt-[5rem] rounded-[1.3rem] bg-white border border-[#171717] px-4 py-6 min-h-[25rem] sm:min-h-[28rem] md:min-h-[32rem] lg:min-h-[36rem]">
+  <h1 class="text-[2rem] ml-[5rem] font-bold">How CodeRabbit works.</h1>
+  <div class="flex flex-col lg:flex-row justify-evenly items-center mt-[2rem] space-y-8 lg:space-y-0 lg:space-x-8">
+    <div class="shipimg mt-[1rem] w-full lg:w-[50%] flex justify-center">
+      <img src="images/saas_2x_xl_bf380897a7.webp" alt="ship" class="w-full max-w-[34rem] h-auto">
+    </div>
+
+    <div class="shiptext  w-full lg:w-[50%] text-center lg:text-left px-2">
+      <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[2rem] font-bold">
+      Effortless AI code reviews: Line by line improvement in code quality and security
+      </h1>
+      <p class="text-[0.5rem] sm:text-[0.7rem] lg:text-[1.1rem] pt-2">Benefit from instant feature updates and round-the-clock support, all without the hassle of managing your own infrastructure. With CodeRabbit SaaS, you're just a few steps away from elevating your code quality.</p>
+
+      <p class="mt-[1.5rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Install the CodeRabbit App on your Git platform, including GitHub, GitLab,<br>&nbsp; &nbsp; &nbsp; &nbsp; or Azure DevOps.
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+       Optionally configure the review tools and task trackers like Jira & Linear.
+      </p>
+
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        Raise your next pull request.
+      </p>
+      <p class="mt-[1rem] text-[1rem] sm:text-[1.1rem] leading-relaxed">
+        <i class="fa-solid fa-circle-check fa-lg text-[#BCF3F0]"></i>&nbsp;
+        CodeRabbit posts the review!
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<section class="confidential">
+  <div class="container mx-auto">
+   <div class="data  px-4 sm:px-6 md:px-10 lg:px-20 py-10">
+  <h1 class="text-[1.8rem] sm:text-[2.2rem] md:text-[3rem] lg:text-[4rem] font-semibold text-[#171717] leading-tight">
+    Your data stays <span class="text-[#25BAB1]">confidential.</span>
+  </h1>
+
+  <p class="text-[1rem] sm:text-[1.2rem] md:text-[1.4rem] lg:text-[1.6rem] xl:text-[1.8rem] font-medium mt-5 text-gray-700 max-w-4xl ">
+    We take security, privacy, and compliance seriously.
+  </p>
+</div>
+
+  </div>
+</section>
+
+
+<section class="py-16">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col lg:flex-row justify-evenly items-center gap-8">
+
+      
+      <div class="bg-white border border-[#171717] rounded-2xl shadow-sm text-center p-8 w-full sm:w-[25rem] lg:h-[35rem] lg:w-[30rem] transition-transform duration-300 hover:-translate-y-2 hover:shadow-md">
+        <h2 class="text-[1.8rem] sm:text-[2rem] lg:text-[2.6rem] font-bold text-[#171717] mb-6">
+          Reviews that <br> respect privacy
+        </h2>
+        <img src="images/calendar_3b67f91370.webp" alt="Privacy" class="mx-auto w-30 h-29 object-contain mb-6">
+        <p class="text-gray-600 text-[1rem] sm:text-[1.1rem] lg:text-[1.2rem] leading-relaxed">
+          Ephemeral review environments that leave no trace of your code.
+        </p>
+      </div>
+
+     
+      <div class="bg-white border border-[#171717] rounded-2xl shadow-sm text-center p-8 w-full sm:w-[25rem] lg:w-[30rem] transition-transform duration-300 hover:-translate-y-2 hover:shadow-md">
+        <h2 class="text-[1.8rem] sm:text-[2rem] lg:text-[2.8rem] font-bold text-[#171717] mb-6">
+          SSL Encrypted <br> data
+        </h2>
+        <img src="images/key_8291aaf2c5.webp" alt="SSL Encrypted" class="mx-auto w-30 h-29 object-contain mb-6">
+        <p class="text-gray-600 text-[1rem] sm:text-[1.1rem] lg:text-[1.2rem] leading-relaxed">
+          End-to-end encryption protects your code during reviews with zero data retention post-review.
+        </p>
+      </div>
+
+      
+      <div class="bg-white border border-[#171717] rounded-2xl shadow-sm text-center p-8 w-full sm:w-[25rem] lg:w-[30rem] transition-transform duration-300 hover:-translate-y-2 hover:shadow-md">
+        <h2 class="text-[1.8rem] sm:text-[2rem] lg:text-[2.9rem] font-bold text-[#171717] mb-6">
+          SOC2 Type II <br> certified
+        </h2>
+        <img src="images/badge_7bb298f129.webp" alt="SOC2 Certified" class="mx-auto w-30 h-29 object-contain mb-6">
+        <p class="text-gray-600 text-[1rem] sm:text-[1.1rem] lg:text-[1.2rem] leading-relaxed">
+          Enterprise-grade security validated annually through independent SOC2 Type II audits.
+        </p>
+      </div>
+    </div>
+       <button
+        class="w-[14rem] h-[3.5rem] mt-10 bg-[#FF570A] text-white font-semibold rounded-full hover:bg-gradient-to-r from-orange-500 to-pink-500 focus:outline-none transition flex items-center justify-center"
+      >
+        Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+      </button>
+  </div>
+</section>
+
+
+<section class="py-16">
+  <div class="container bg-[#E4E4E7] rounded-[3rem] mx-auto px-6">
+    <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-10">
+      
+  
+      <div class="text-center  lg:text-left  lg:pl-[3rem] max-w-xl">
+        <h1 class="text-[2.5rem] sm:text-[3rem] lg:text-[3.5rem] font-bold text-[#171717] leading-snug">
+          Get started <span class="text-[#23C0B4]">today.</span>
+        </h1>
+
+        <p class="mt-4 text-[1.1rem] sm:text-[1.2rem] text-[#171717] font-medium">
+          <span class="font-bold">14-day free trial</span> | No credit card needed
+        </p>
+
+       
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-8">
+          <button
+        class="w-[14rem] h-[3.5rem]  bg-[#FF570A] text-white font-semibold rounded-full hover:bg-gradient-to-r from-orange-500 to-pink-500 focus:outline-none transition flex items-center justify-center"
+      >
+        Get a free trial <i class="fa-solid fa-arrow-right fa-lg ml-2"></i>
+      </button>
+          <button class="border-2 border-[#FF570A] text-[#171717] font-semibold text-[1rem] px-8 py-3 rounded-full hover:bg-[#FF570A]/10 transition">
+            View Pricing
+          </button>
+        </div>
+
+       
+        <p class="mt-6 text-[#171717] font-medium text-[1rem]">
+          <span class="font-bold">2-click signup</span> with GitHub/GitLab
+        </p>
+      </div>
+
+      
+      <div class="flex justify-center lg:justify-end w-full lg:w-[40rem]">
+        <img src="images/get_started_2x_xl_ad10b0a26a.webp" alt="Code Preview" class="rounded-[1.5rem] shadow-md w-full max-w-[30rem] object-contain">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class=" py-12 px-6 md:px-16">
+  <div class="container  mx-auto mt-[5rem]">
+  <div class="flex flex-col md:flex-row justify-between gap-12">
+    
+    <div class="flex-shrink-0">
+      <div class="flex items-center gap-2">
+        <img src="images/logo-orange.svg" alt="logo" class="w-[12rem] h-[5rem]">
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between flex-1 gap-8">
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-3">Products</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="#" class="hover:text-[#e85b2f]">Pull Request Reviews</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">IDE Reviews</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">CLI Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-3">Navigation</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="#" class="hover:text-[#e85b2f]">About Us</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Features</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">FAQ</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">System Status</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Careers</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">DPA</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Startup Program</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Vulnerability Disclosure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-3">Resources</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="#" class="hover:text-[#e85b2f]">Blog</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Docs</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Changelog</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Case Studies</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Trust Center</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Brand Guidelines</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-3">Contact</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="#" class="hover:text-[#e85b2f]">Support</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Sales</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Pricing</a></li>
+          <li><a href="#" class="hover:text-[#e85b2f]">Partnerships</a></li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <div class="flex flex-col gap-3 max-w-xs">
+      <p class="font-medium text-gray-900">Sign up for our newsletter<span class="text-red-500 ml-2">*</span></p>
+      <form class="flex items-center border border-[#f6c4ad] rounded-md overflow-hidden">
+        <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 text-gray-800 outline-none bg-transparent">
+        <button type="submit" class="bg-[#fde1d4] px-4 py-2 hover:bg-[#f6c4ad]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+      <p class="text-md text-gray-600">
+        By signing up you agree to our <a href="#" class="text-[#e85b2f] hover:underline">Terms of Use</a> and <a href="#" class="text-[#e85b2f] hover:underline">Privacy Policy</a>.
+      </p>
+      <div class="flex gap-5 mt-2">
+        <a href="#"><img src="images/discord-white.svg" alt=""></a>
+        <a href="#"><img src="images/x-white.svg" alt=""></a>
+        <a href="#"><img src="images/linkedin-white.svg" alt=""></a>
+        <a href="#"><img src="images/rss-white.svg" alt=""></a>
+      </div>
+    </div>
+  </div>
+  </div>
+</footer>
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const closeMenu = document.getElementById("close-menu");
+
+    menuBtn.addEventListener("click", () => mobileMenu.classList.remove("hidden"));
+    closeMenu.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+  </script>
+
+</body>
+</html>
